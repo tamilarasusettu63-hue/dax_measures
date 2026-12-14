@@ -1,0 +1,22 @@
+// ---------- Calculated column (on fact_sales) ----------
+Order Size = IF(fact_sales[Amount] >= 1000, "Large", "Small")
+
+// ---------- Basic measures ----------
+Total Sales = SUM(fact_sales[Amount])
+Total Orders = COUNTROWS(fact_sales)
+Average Order = DIVIDE([Total Sales], [Total Orders])
+
+// ---------- CALCULATE: change the filter ----------
+Electronics Sales =
+CALCULATE([Total Sales], dim_product[Category] = "Electronics")
+
+// ---------- Percent of total ----------
+Sales % of Total =
+DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(dim_region)))
+
+// ---------- Time intelligence (needs a marked date table) ----------
+Sales Previous Month =
+CALCULATE([Total Sales], DATEADD(dim_date[Date], -1, MONTH))
+
+Sales Change vs Previous Month =
+[Total Sales] - [Sales Previous Month]
